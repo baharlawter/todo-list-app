@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 type Todo = { id: string; description: string; done: boolean };
 type Filter = 'all' | 'active' | 'done';
@@ -9,7 +10,7 @@ type Filter = 'all' | 'active' | 'done';
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css'],
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
 })
 export class AppComponent {
   componentTitle = 'My To Do List';
@@ -33,6 +34,8 @@ export class AppComponent {
     this.allItems = [...this.allItems, { id: newId, description: text, done: false }];
     return true;
   }
+  editingId: string | null = null;
+  editDraft = '';
 
   get items(): Todo[] {
     if (this.filter === 'all') {
@@ -48,6 +51,33 @@ export class AppComponent {
   // helpful for ngFor trackBy (use unique id in production)
   trackByDescription(index: number, item: Todo) {
     return item.description;
+  }
+  editItem(id: string) {
+    this.editingId = id;
+    const item = this.allItems.find((item) => item.id === id);
+    this.editDraft = item ? item.description : '';
+  }
+
+  cancelEdit() {
+    this.editingId = null;
+    this.editDraft = '';
+  }
+
+  saveEdit(id: string) {
+    const text = this.editDraft.trim();
+    if (!text) {
+      return this.cancelEdit();
+    }
+
+    // Find and update the item
+    const itemIndex = this.allItems.findIndex((item) => item.id === id);
+    if (itemIndex !== -1) {
+      this.allItems[itemIndex] = {
+        ...this.allItems[itemIndex],
+        description: text,
+      };
+    }
+    this.cancelEdit();
   }
   deleteItem(id: string): void {
     this.allItems = this.allItems.filter((item) => item.id !== id);

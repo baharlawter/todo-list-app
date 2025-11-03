@@ -1,12 +1,12 @@
 <div class="main">
   <h1>{{ componentTitle }}</h1>
 
-  <label for="addItemInput">What is on your to do list today?</label>
+  <label class="add-item-label" for="addItemInput">What is on your to do list today?</label>
   <input
     #newItem
     id="addItemInput"
     placeholder="add new item"
-    class="lg-text-input"
+    class=""
     (keyup.enter)="addItem(newItem.value); newItem.value = ''"
   />
   <button (click)="addItem(newItem.value); newItem.value = ''" class="add-button">Add</button>
@@ -14,8 +14,16 @@
   <ul>
     <li *ngFor="let item of items; trackBy: trackByDescription">
       {{ item.description }}
-
+      <button (click)="editItem(item.id)" class="edit-button">Edit</button>
       <button (click)="deleteItem(item.id)" class="delete-button">Delete</button>
+      <div *ngIf="editingId === item.id">
+        <input
+          #editInput
+          [(ngModel)]="editDraft"
+          (keyup.enter)="saveEdit(item.id)"
+          (keyup.escape)="cancelEdit()"
+        />
+      </div>
     </li>
   </ul>
 </div>

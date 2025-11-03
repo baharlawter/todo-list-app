@@ -1,3 +1,11 @@
+.main {
+  background-color: rgb(218, 219, 217);
+  width: auto;
+  height: auto;
+}
+.add-item-label {
+  size: 200px;
+}
 .add-button {
   background-color: rgb(28, 219, 155);
 }
