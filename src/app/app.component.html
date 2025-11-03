@@ -23,6 +23,8 @@
           (keyup.enter)="saveEdit(item.id)"
           (keyup.escape)="cancelEdit()"
         />
+        <button (click)="saveEdit(item.id)">Save</button>
+        <button (click)="cancelEdit()">Cancel</button>
       </div>
     </li>
   </ul>

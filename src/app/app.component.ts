@@ -44,7 +44,6 @@ export class AppComponent {
     if (this.filter === 'done') {
       return this.allItems.filter((item) => item.done);
     }
-    // active
     return this.allItems.filter((item) => !item.done);
   }
 
