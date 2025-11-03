@@ -9,11 +9,13 @@
     class="lg-text-input"
     (keyup.enter)="addItem(newItem.value); newItem.value = ''"
   />
-  <button (click)="addItem(newItem.value); newItem.value = ''">Add</button>
+  <button (click)="addItem(newItem.value); newItem.value = ''" class="add-button">Add</button>
 
   <ul>
     <li *ngFor="let item of items; trackBy: trackByDescription">
       {{ item.description }}
+
+      <button (click)="deleteItem(item.id)" class="delete-button">Delete</button>
     </li>
   </ul>
 </div>

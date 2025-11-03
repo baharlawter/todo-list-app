@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-type Todo = { description: string; done: boolean };
+type Todo = { id: string; description: string; done: boolean };
 type Filter = 'all' | 'active' | 'done';
 
 @Component({
@@ -17,10 +17,10 @@ export class AppComponent {
   filter: Filter = 'all';
 
   allItems: Todo[] = [
-    { description: 'eat', done: true },
-    { description: 'read', done: false },
-    { description: 'exercise', done: false },
-    { description: 'work on your app', done: false },
+    { id: '1', description: 'eat', done: true },
+    { id: '2', description: 'read', done: false },
+    { id: '3', description: 'exercise', done: false },
+    { id: '4', description: 'work on your app', done: false },
   ];
 
   // Add a new todo; returns true if added, false otherwise
@@ -28,7 +28,9 @@ export class AppComponent {
     const text = description?.trim();
     if (!text) return false;
 
-    this.allItems = [...this.allItems, { description: text, done: false }];
+    // Generate a simple ID (in production, use a proper UUID library)
+    const newId = (this.allItems.length + 1).toString();
+    this.allItems = [...this.allItems, { id: newId, description: text, done: false }];
     return true;
   }
 
@@ -46,5 +48,8 @@ export class AppComponent {
   // helpful for ngFor trackBy (use unique id in production)
   trackByDescription(index: number, item: Todo) {
     return item.description;
+  }
+  deleteItem(id: string): void {
+    this.allItems = this.allItems.filter((item) => item.id !== id);
   }
 }
